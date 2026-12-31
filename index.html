@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>일정</title><style>body{font:17px/1.6 -apple-system,sans-serif;margin:0;display:grid;place-items:center;min-height:90vh;color:#333d4b;text-align:center;padding:0 24px}</style></head><body><p id="m">여는 중이에요</p><script>
+(async()=>{const m=document.getElementById('m');let k=location.hash.slice(1).split(/[^A-Za-z0-9_-]/)[0];
+try{if(k.length<22)k=localStorage.tk||'';}catch(_){}
+if(!k){m.textContent='받은 링크 전체를 눌러서 열어 주세요';return}
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const r=await fetch('p.bin');if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+const raw=Uint8Array.from(atob(k.slice(0,22).replace(/-/g,'+').replace(/_/g,'/')+'=='),x=>x.charCodeAt(0));
+const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)));
+try{localStorage.tk=k}catch(_){}
+document.open();document.write(t);document.close()}catch(e){m.textContent=e&&e.name==='OperationError'?'받은 링크 전체를 눌러서 열어 주세요':'인터넷 연결을 확인하고 다시 열어 주세요'}})()
+</script></body></html>
